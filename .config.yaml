@@ -1,0 +1,19 @@
+# config.yaml
+
+path:
+  # Path of EseeCloud.exe
+  app_path: # TODO: input app_path
+  # Path of the working directory of EseeCloud.exe
+  work_dir: # TODO: input work_dir
+  # Path for file monitoring
+  watch_dir: # TODO: input watch_dir (directory for movie download)
+
+param:
+  # movie interval
+  movie_interval: 20
+  # retry num
+  retry_num: 10
+
+log:
+  # log output level: "DEBUG", "INFO", "WARNING", "ERROR"
+  level: "DEBUG"
