@@ -192,7 +192,7 @@ config.yaml を編集 (.config.yamlのファイル名をconfig.yamlに変更)
   * retry_num が上限に達すると処理が止まります
 * ダウンロードフォルダが検出されない
   * config.yaml の download_dir を確認してください
-* 動画がdownloadされない場合
+* 動画がdownloadされない
   * ネットワークの状態を確認する
   * NWカメラのバッテリーが切れを確認する
 
