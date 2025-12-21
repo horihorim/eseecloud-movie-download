@@ -132,17 +132,24 @@ def donwload_videos_one_day(
 
         # 正常終了の場合
         if ret == 1 or ret == 0:
-            # tar_date_eの時刻が23:59:59の場合、該当日のdownload終了
-            if tar_date_e.hour == 23 and tar_date_e.minute == 59 \
-               and tar_date_e.second == 59:
-                logger.info("該当日の動画donwloadが終了しました")
-                print("該当日の動画donwloadが終了しました")
-                return True
+
+            # # tar_date_eの時刻が23:59:59の場合、該当日のdownload終了
+            # if tar_date_e.hour == 23 and tar_date_e.minute == 59 \
+            #    and tar_date_e.second == 59:
+            #     logger.info("該当日の動画donwloadが終了しました")
+            #     print("該当日の動画donwloadが終了しました")
+            #     return True
 
             # 次の30分を設定
             try_num = 0
             tar_date_s = tar_date_e
             tar_date_e = ut.calc_tar_date_e(tar_date_e, config)
+
+            # tar_date_sが指定時間を超えた場合、該当日のdownload終了
+            if not ut.within_time_range(tar_date_s, config):
+                logger.info("該当日の動画donwloadが終了しました")
+                print("該当日の動画donwloadが終了しました")
+                return True
 
         # 異常終了(Retry)の場合
         else:
@@ -167,7 +174,7 @@ def donwload_videos_multi_day(
         ret = donwload_videos_one_day(tar_date_s, config, logger)
         if ret:
             # day+1
-            tar_date_s = ut.add_day(tar_date_s)
+            tar_date_s = ut.add_day(tar_date_s, config)
             # tar_date_sが今日の場合は終了 (昨日分までをdownloadする)
             if ut.is_today(tar_date_s):
                 logger.info("該当期間の動画donwloadが終了しました")

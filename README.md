@@ -92,6 +92,12 @@ config.yaml を編集 (.config.yamlのファイル名をconfig.yamlに変更)
      movie_interval: 20
      # retry num
      retry_num: 30
+     # Lower limit (Movie start lower time)
+     s_h: 4
+     s_m: 30
+     # Upper limit (Movie start upper time)
+     e_h: 23
+     e_m: 0
 
    log:
      # log output level: "DEBUG", "INFO", "WARNING", "ERROR"
