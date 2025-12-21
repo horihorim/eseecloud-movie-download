@@ -1,13 +1,15 @@
 import datetime
+import util.config as uco
+# import config as uco
 
 
-# def within_time_range(date_e: datetime.datetime) -> bool:
-#     # 23:00以前の場合Trueを返す
-#     if date_e.time() <= datetime.time(23, 0):
-#         return True
-#     # 23:00を超えている場合Falseを返す
-#     else:
-#         return False
+def within_time_range(date: datetime.datetime, config: dict) -> bool:
+    # 指定時刻未満の場合Trueを返す
+    # 指定時刻以後の場合Falseを返す
+    e_h = int(config['param']['e_h'])
+    e_m = int(config['param']['e_m'])
+    # print(datetime.time(e_h, e_m))
+    return date.time() <= datetime.time(e_h, e_m)
 
 
 # 戻り値: 本日 True, 本日以外 False
@@ -19,14 +21,16 @@ def is_today(date: datetime.datetime) -> bool:
         return False
 
 
-def add_day(date: datetime.datetime) -> datetime.datetime:
+def add_day(date: datetime.datetime, config: dict) -> datetime.datetime:
 
     # 加算
     tar_date = date + datetime.timedelta(days=1)
 
-    # 時刻は00:00:00に
+    # 時刻はconfigで指定した時刻に
+    s_h = int(config['param']['s_h'])
+    s_m = int(config['param']['s_m'])
     tar_date = datetime.datetime(
-                tar_date.year, tar_date.month, tar_date.day, 0, 0, 0)
+                tar_date.year, tar_date.month, tar_date.day, s_h, s_m, 0)
 
     return tar_date
 
@@ -59,20 +63,28 @@ def input_date(prompt: str = "日付を YYYYMMDD hhmmss形式で入力してく�
 
 
 if __name__ == "__main__":
-    entered_date = input_date()
-    print("入力された日付:", entered_date, type(entered_date))
+    # entered_date = input_date()
+    # print("入力された日付:", entered_date, type(entered_date))
     # print("指定範囲内か: ", within_time_range(entered_date))
 
-    year_str = entered_date.strftime("%Y")  # 4桁の年
-    month_str = entered_date.strftime("%m")  # 2桁の月
-    day_str = entered_date.strftime("%d")  # 2桁の日
-    print(year_str, type(year_str))
-    print(month_str, type(month_str))
-    print(day_str, type(month_str))
+    # year_str = entered_date.strftime("%Y")  # 4桁の年
+    # month_str = entered_date.strftime("%m")  # 2桁の月
+    # day_str = entered_date.strftime("%d")  # 2桁の日
+    # print(year_str, type(year_str))
+    # print(month_str, type(month_str))
+    # print(day_str, type(month_str))
 
-    hour_str = entered_date.strftime("%H")  # 2桁の時間
-    min_str = entered_date.strftime("%M")  # 2桁の分
-    sec_str = entered_date.strftime("%S")  # 2桁の秒
-    print(hour_str, type(hour_str))
-    print(min_str, type(min_str))
-    print(sec_str, type(sec_str))
+    # hour_str = entered_date.strftime("%H")  # 2桁の時間
+    # min_str = entered_date.strftime("%M")  # 2桁の分
+    # sec_str = entered_date.strftime("%S")  # 2桁の秒
+    # print(hour_str, type(hour_str))
+    # print(min_str, type(min_str))
+    # print(sec_str, type(sec_str))
+
+    # configファイルを読み込み
+    config_fname = 'config.yaml'
+    config = uco.load_config(config_fname)
+
+    the_time = datetime.datetime(2024, 12, 11, 22, 59, 0)
+    print(within_time_range(the_time, config))
+    # print(add_day(the_time, config))
